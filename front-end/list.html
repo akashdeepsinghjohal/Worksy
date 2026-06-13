@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worksy</title>
+  <link rel="stylesheet" href="style-fixed.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">Worksy</div>
+      <div class="sidebar-section">Discover</div>
+      <nav class="nav-links">
+        <button class="nav-item active"><span class="nav-icon">&#x1F3E0;</span>Home</button>
+        <button class="nav-item"><span class="nav-icon">&#x1F50D;</span>Job Search</button>
+        <button class="nav-item"><span class="nav-icon">&#x1F4F6;</span>Available Jobs</button>
+      </nav>
+    </aside>
+
+    <main class="content">
+      <header class="topbar">
+        <div class="tabs">
+          <button class="tab active">Home</button>
+          <button class="tab">Tasks</button>
+          <button class="tab">My Jobs</button>
+        </div>
+        <a href="profile.html" class="profile-btn">Profile</a>
+      </header>
+
+      <section class="section">
+        <div class="section-heading">
+          <div>
+            <h1>Flexible Jobs</h1>
+            <p class="section-subtitle">14.69 euro per hour</p>
+          </div>
+        </div>
+
+        <div class="cards-row">
+          <article class="job-card">
+            <div class="job-card-header">
+              <div class="job-icon">&#x2139;</div>
+              <button class="close-btn">&times;</button>
+            </div>
+            <h2>Warehouse Support</h2>
+            <p class="job-rate">14.29 euro per hour</p>
+            <p class="job-location">Location : Berlin</p>
+            <button class="card-action">Book</button>
+          </article>
+          <article class="job-card">
+            <div class="job-card-header">
+              <div class="job-icon">&#x2139;</div>
+              <button class="close-btn">&times;</button>
+            </div>
+            <h2>Warehouse Support</h2>
+            <p class="job-rate">14.29 euro per hour</p>
+            <p class="job-location">Location : Berlin</p>
+            <button class="card-action">Book</button>
+          </article>
+          <article class="job-card">
+            <div class="job-card-header">
+              <div class="job-icon">&#x2139;</div>
+              <button class="close-btn">&times;</button>
+            </div>
+            <h2>Warehouse Support</h2>
+            <p class="job-rate">14.29 euro per hour</p>
+            <p class="job-location">Location : Berlin</p>
+            <button class="card-action">Book</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section-secondary">
+        <div class="section-heading">
+          <div>
+            <h2>Part-Time Jobs</h2>
+            <p class="section-subtitle">Help to make a good carrer</p>
+          </div>
+        </div>
+
+        <div class="cards-row">
+          <article class="job-card">
+            <div class="job-card-header">
+              <div class="job-icon">&#x2139;</div>
+              <button class="close-btn">&times;</button>
+            </div>
+            <h2>Warehouse Support</h2>
+            <p class="job-rate">14.29 euro per hour</p>
+            <p class="job-location">Location : Berlin</p>
+            <button class="card-action">Book</button>
+          </article>
+          <article class="job-card">
+            <div class="job-card-header">
+              <div class="job-icon">&#x2139;</div>
+              <button class="close-btn">&times;</button>
+            </div>
+            <h2>Warehouse Support</h2>
+            <p class="job-rate">14.29 euro per hour</p>
+            <p class="job-location">Location : Berlin</p>
+            <button class="card-action">Book</button>
+          </article>
+          <article class="job-card">
+            <div class="job-card-header">
+              <div class="job-icon">&#x2139;</div>
+              <button class="close-btn">&times;</button>
+            </div>
+            <h2>Warehouse Support</h2>
+            <p class="job-rate">14.29 euro per hour</p>
+            <p class="job-location">Location : Berlin</p>
+            <button class="card-action">Book</button>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="modal-overlay" id="profileModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeProfile" aria-label="Close profile">×</button>
+      <h2>My Profile</h2>
+      <form id="profileForm">
+        <label for="profileName">Name</label>
+        <input type="text" id="profileName" name="profileName" placeholder="Your name">
+
+        <label for="profileEmail">Email</label>
+        <input type="email" id="profileEmail" name="profileEmail" placeholder="you@example.com">
+
+        <button type="submit" class="submit-action">Save Profile</button>
+      </form>
+    </div>
+  </div>
+  <div class="modal-overlay" id="bookingModal" aria-hidden="true">
+    <div class="modal-content">
+      <button class="modal-close" id="closeModal" aria-label="Close form">×</button>
+      <h2>Book Job</h2>
+      <form id="bookingForm">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+
+        <label for="job">Job</label>
+        <input type="text" id="job" name="job" readonly>
+
+        <button type="submit" class="submit-action">Submit Booking</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const bookingModal = document.getElementById('bookingModal');
+    const closeModal = document.getElementById('closeModal');
+    const bookingForm = document.getElementById('bookingForm');
+    const jobInput = document.getElementById('job');
+
+    document.querySelectorAll('.job-card .card-action').forEach(button => {
+      button.addEventListener('click', event => {
+        const card = event.target.closest('.job-card');
+        const jobTitle = card.querySelector('h2').textContent;
+        jobInput.value = jobTitle;
+        // prefill from saved profile if available
+        try {
+          const stored = JSON.parse(localStorage.getItem('worksy_profile') || 'null');
+          if (stored) {
+            bookingForm.name.value = stored.name || '';
+            bookingForm.email.value = stored.email || '';
+          }
+        } catch (e) { /* ignore */ }
+        bookingModal.classList.add('visible');
+      });
+    });
+
+    closeModal.addEventListener('click', () => {
+      bookingModal.classList.remove('visible');
+      bookingModal.setAttribute('aria-hidden', 'true');
+    });
+
+    bookingModal.addEventListener('click', event => {
+      if (event.target === bookingModal) {
+        bookingModal.classList.remove('visible');
+        bookingModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    bookingForm.addEventListener('submit', async event => {
+      event.preventDefault();
+      const payload = {
+        name: bookingForm.name.value,
+        email: bookingForm.email.value,
+        job: bookingForm.job.value,
+        submitted_at: new Date().toISOString()
+      };
+      try {
+        const res = await fetch('http://localhost:5000/bookings', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) throw new Error('Network response was not ok');
+        bookingModal.classList.remove('visible');
+        bookingModal.setAttribute('aria-hidden', 'true');
+        bookingForm.reset();
+        alert('Booking submitted — saved to server.');
+      } catch (err) {
+        console.error(err);
+        alert('Failed to submit booking. Is the server running?');
+      }
+    });
+
+    // Profile modal logic
+    const profileBtn = document.querySelector('.profile-btn');
+    const profileModal = document.getElementById('profileModal');
+    const closeProfile = document.getElementById('closeProfile');
+    const profileForm = document.getElementById('profileForm');
+    const profileName = document.getElementById('profileName');
+    const profileEmail = document.getElementById('profileEmail');
+
+    profileBtn.addEventListener('click', () => {
+      try {
+        const stored = JSON.parse(localStorage.getItem('worksy_profile') || 'null');
+        if (stored) {
+          profileName.value = stored.name || '';
+          profileEmail.value = stored.email || '';
+        } else {
+          profileName.value = '';
+          profileEmail.value = '';
+        }
+      } catch (e) {
+        profileName.value = '';
+        profileEmail.value = '';
+      }
+      profileModal.classList.add('visible');
+      profileModal.setAttribute('aria-hidden', 'false');
+    });
+
+    closeProfile.addEventListener('click', () => {
+      profileModal.classList.remove('visible');
+      profileModal.setAttribute('aria-hidden', 'true');
+    });
+
+    profileModal.addEventListener('click', event => {
+      if (event.target === profileModal) {
+        profileModal.classList.remove('visible');
+        profileModal.setAttribute('aria-hidden', 'true');
+      }
+    });
+
+    profileForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const profile = { name: profileName.value, email: profileEmail.value };
+      try {
+        localStorage.setItem('worksy_profile', JSON.stringify(profile));
+        // update booking form if open
+        bookingForm.name.value = profile.name || '';
+        bookingForm.email.value = profile.email || '';
+        alert('Profile saved');
+      } catch (e) {
+        console.error('Failed to save profile', e);
+      }
+      profileModal.classList.remove('visible');
+      profileModal.setAttribute('aria-hidden', 'true');
+    });
+  </script>
+</body>
+</html>

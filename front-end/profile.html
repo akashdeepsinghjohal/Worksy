@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile — Worksy</title>
+  <link rel="stylesheet" href="style-fixed.css">
+</head>
+<body>
+  <header style="padding:24px; display:flex; justify-content:space-between; align-items:center;">
+    <div style="font-weight:800; font-size:18px">Worksy</div>
+    <nav>
+      <a href="list.html" style="text-decoration:none"><button class="btn-secondary">Back to Jobs</button></a>
+    </nav>
+  </header>
+
+  <main class="profile-page">
+    <div class="profile-grid">
+      <section class="profile-card">
+        <div class="avatar" id="avatar">JD</div>
+        <div class="profile-name" id="displayName">Your Name</div>
+        <div class="profile-role" id="displayEmail">you@example.com</div>
+        <div class="profile-actions">
+          <button id="editBtn" class="btn-secondary">Edit</button>
+          <button id="logoutBtn" class="btn-secondary">Clear</button>
+        </div>
+      </section>
+
+      <section class="profile-form">
+        <h3>Profile Details</h3>
+        <form id="editProfileForm">
+          <div class="row">
+            <div>
+              <label for="fullName">Full name</label>
+              <input id="fullName" name="fullName" type="text" placeholder="Your full name">
+            </div>
+            <div>
+              <label for="emailAddr">Email</label>
+              <input id="emailAddr" name="emailAddr" type="email" placeholder="you@example.com">
+            </div>
+          </div>
+
+          <div style="margin-top:12px;">
+            <label for="bio">Bio</label>
+            <textarea id="bio" name="bio" placeholder="Short bio or tagline..."></textarea>
+          </div>
+
+          <div style="margin-top:18px; display:flex; gap:12px; justify-content:flex-end;">
+            <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
+            <button type="submit" class="btn-primary">Save Profile</button>
+          </div>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Load existing profile
+    const storageKey = 'worksy_profile';
+    const displayName = document.getElementById('displayName');
+    const displayEmail = document.getElementById('displayEmail');
+    const avatar = document.getElementById('avatar');
+    const fullName = document.getElementById('fullName');
+    const emailAddr = document.getElementById('emailAddr');
+    const bio = document.getElementById('bio');
+    const editBtn = document.getElementById('editBtn');
+    const cancelBtn = document.getElementById('cancelBtn');
+
+    function initials(name) {
+      if (!name) return 'U';
+      return name.split(' ').map(s=>s[0]||'').slice(0,2).join('').toUpperCase();
+    }
+
+    function loadProfile() {
+      try {
+        const p = JSON.parse(localStorage.getItem(storageKey) || 'null');
+        if (p) {
+          displayName.textContent = p.name || 'Your Name';
+          displayEmail.textContent = p.email || 'you@example.com';
+          avatar.textContent = initials(p.name || p.email || 'U');
+          fullName.value = p.name || '';
+          emailAddr.value = p.email || '';
+          bio.value = p.bio || '';
+        } else {
+          displayName.textContent = 'Your Name';
+          displayEmail.textContent = 'you@example.com';
+          avatar.textContent = 'U';
+        }
+      } catch(e) { console.error(e); }
+    }
+
+    loadProfile();
+
+    editBtn.addEventListener('click', () => {
+      fullName.focus();
+      window.scrollTo({ top: 300, behavior: 'smooth' });
+    });
+
+    cancelBtn.addEventListener('click', () => {
+      loadProfile();
+    });
+
+    document.getElementById('editProfileForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const profile = { name: fullName.value.trim(), email: emailAddr.value.trim(), bio: bio.value.trim() };
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(profile));
+        loadProfile();
+        alert('Profile saved locally.');
+      } catch (err) { console.error(err); alert('Failed to save profile.'); }
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', ()=>{
+      localStorage.removeItem(storageKey);
+      loadProfile();
+      alert('Profile cleared.');
+    });
+  </script>
+</body>
+</html>
